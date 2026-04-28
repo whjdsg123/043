@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_filters',
     
+    'channels',
     'users',
     'projects',
     'images',
@@ -44,6 +45,9 @@ INSTALLED_APPS = [
     'tasks',
     'quality_control',
     'exports',
+    'collaboration',
+    'd3_annotations',
+    'audit_logs',
 ]
 
 MIDDLEWARE = [
@@ -55,6 +59,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'audit_logs.middleware.AuditLogMiddleware',
 ]
 
 ROOT_URLCONF = 'medical_imaging.urls'
@@ -76,6 +81,13 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'medical_imaging.wsgi.application'
+ASGI_APPLICATION = 'medical_imaging.asgi.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    },
+}
 
 DATABASES = {
     'default': {

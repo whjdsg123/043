@@ -34,6 +34,8 @@ urlpatterns = [
     path('api/tasks/', include('tasks.urls')),
     path('api/quality-control/', include('quality_control.urls')),
     path('api/exports/', include('exports.urls')),
+    path('api/collaboration/', include('collaboration.urls')),
+    path('api/audit-logs/', include('audit_logs.urls')),
 ]
 
 if settings.DEBUG:
